@@ -8,7 +8,7 @@ Lernanwendung zum Thema **Scheduling** (Informatik, Leistungskurs Jgst. 11, Wahl
 
 - Jede Gruppe bekommt eine eigene **Station**: einen kleinen Linux-Desktop in einem Docker-Container, der im Browser läuft (ein Kern, kein Internet).
 - Auf der Station laufen **echte Prozesse**. Ein Dispatcher hält sie mit `SIGSTOP`/`SIGCONT` an und setzt sie fort, je nachdem, welche Strategie gerade gilt.
-- Eingebaut sind **FCFS, SJF, Round Robin und Priorität**, dazu feste Workloads (z. B. „Konvoi“) und ein offener Workload, bei dem man selbst Programme startet und blockieren lässt.
+- Eingebaut sind **FCFS, SJF, Round Robin und Priorität**, dazu feste Workloads (z. B. „Konvoi“) und ein offener Workload, bei dem man selbst Programme startet und blockieren lässt. Darunter ist ein endlos laufendes Programm („Spiel“), mit dem man Verhungern zeigen kann.
 - Der **Taskmanager** zeigt live den Zustandsgraphen (neu, bereit, rechnend, blockiert, beendet), die Warteschlange und am Ende die Kennzahlen mit Ablauftabelle. Mit Einzelschritt kann man vorher raten, wer als Nächstes drankommt.
 - In der **Werkstatt** schreiben die Schüler eine eigene Strategie als Klasse mit `pick_next(self, bereit, t)` und lassen sie direkt auf der Station laufen. Fehlermeldungen gibt es auf Wunsch auf Deutsch mit Tipp.
 - `kurs.sh` startet mehrere Stationen für einen ganzen Kurs, mit Zugangskarten.
@@ -36,7 +36,7 @@ Die Lehrkraft führt Antwort-, Umlauf- und Wartezeit an einer Ablauftabelle ein.
 
 ### Stunde 4: Zerbrechen und reparieren (Auftrag 5)
 
-Die Gruppen bringen das System absichtlich aus dem Tritt: Bei Priorität starten sie so lange wichtige Programme, bis ein unwichtiges verhungert, und sie legen den Scheduler mit einer Endlosschleife in `pick_next` lahm. Danach reparieren sie das Verhungern mit einer eigenen Regel (z. B. Altern). Zum Schluss wählen sie für drei Einsatzfälle je eine Strategie, und die Lehrkraft nennt die Grenzen des Modells.
+Die Gruppen bringen das System absichtlich aus dem Tritt: Bei Priorität starten sie das endlos laufende „Spiel“, und der Editor kommt nie mehr dran (er verhungert), und sie legen den Scheduler mit einer Endlosschleife in `pick_next` lahm. Danach reparieren sie das Verhungern mit einer eigenen Regel (z. B. Altern). Zum Schluss wählen sie für drei Einsatzfälle je eine Strategie, und die Lehrkraft nennt die Grenzen des Modells.
 *Danach können die Schüler* Verhungern herbeiführen, erklären und beheben und die Wahl einer Strategie für einen Einsatzfall mit Kennzahlen begründen.
 
 Die Vergleichsgruppe hat dieselben Ziele und Aufträge, arbeitet aber ohne die Software (Spielplan mit Prozesskarten, Abläufe auf Papier, `scheduling.py` in Thonny).

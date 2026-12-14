@@ -3,6 +3,7 @@
 Antwortzeit = erste CPU - Ankunft, Umlaufzeit = Ende - Ankunft,
 Wartezeit = Scheiben in "bereit" (blockiert zaehlt nicht).
 """
+from .modell import zeit_text
 
 
 def kennzahlen(prozesse):
@@ -33,7 +34,7 @@ def tabelle(prozesse):
     zeilen = [kopf, strich]
     for p in prozesse:
         w = werte[p.name]
-        zeilen.append(f"  {p.name:<12}{p.ankunft:>8}{p.bedienzeit:>12}"
+        zeilen.append(f"  {p.name:<12}{p.ankunft:>8}{zeit_text(p.bedienzeit):>12}"
                       f"{w['cpu_ms']:>7.0f} ms"
                       f"{w['antwort']:>9}{w['umlauf']:>8}{w['warten']:>8}")
     m = werte["mittel"]

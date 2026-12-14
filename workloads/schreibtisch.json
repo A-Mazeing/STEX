@@ -5,6 +5,7 @@
   "prozesse": [
     {"name": "Musik", "bedienzeit": 12, "prioritaet": 2, "ea": "Playlist laden", "ea_dauer": 3},
     {"name": "Browser", "bedienzeit": 10, "prioritaet": 2, "ea": "Seite laden", "ea_dauer": 2},
-    {"name": "Editor", "bedienzeit": 8, "prioritaet": 1, "ea": "Datei speichern", "ea_dauer": 2}
+    {"name": "Editor", "bedienzeit": 8, "prioritaet": 1, "ea": "Datei speichern", "ea_dauer": 2},
+    {"name": "Spiel", "bedienzeit": "unendlich", "prioritaet": 3, "nur_symbol": true}
   ]
 }

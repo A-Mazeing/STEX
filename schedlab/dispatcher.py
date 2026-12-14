@@ -22,7 +22,8 @@ import time
 from . import plattform
 from .eigene import StrategieFehler, frage_strategie, quantum_von
 from .kennzahlen import kennzahlen
-from .modell import BEENDET, BEREIT, BLOCKIERT, RECHNEND, ZEITSCHEIBE_MS, prozess_aus
+from .modell import (BEENDET, BEREIT, BLOCKIERT, RECHNEND, ZEITSCHEIBE_MS, prozess_aus,
+                     zeit_text)
 from .status import (EA, hole_programmstarts, lies_steuerung, schreibe_status, schreibe_steuerung,
                      soll_warten)
 
@@ -353,7 +354,7 @@ class Dispatcher:
 
     def _lasse_rechnen(self, p):
         # True, wenn p fertig ist (Bedienzeit um oder Fenster geschlossen)
-        ist_letzte = p.scheiben + 1 >= p.bedienzeit
+        ist_letzte = p.scheiben + 1 >= p.bedienzeit     # bei unendlich nie
         # Grenze auf die gesamte CPU-Zeit -> ein paar ms zu viel gleichen sich
         # in der naechsten Scheibe wieder aus
         grenze_ms = self._startkosten[p.pid] + (p.scheiben + 1) * self.echt_ms
@@ -392,8 +393,8 @@ class Dispatcher:
             "zustand": p.zustand,
             "prioritaet": p.prioritaet,
             "ankunft": p.ankunft,
-            "bedienzeit": p.bedienzeit,
-            "restzeit": p.bedienzeit - p.scheiben,
+            "bedienzeit": zeit_text(p.bedienzeit),
+            "restzeit": zeit_text(p.bedienzeit - p.scheiben),
             "wartezeit": p.wartezeit,
             "bereit_seit": p.bereit_seit,
             "farbe": p.farbe,

@@ -7,8 +7,11 @@ einen Knopf mit dieser Aufschrift. Wer ihn drueckt, schickt den Prozess am Ende 
 Zeitscheibe fuer ea_dauer Scheiben nach "blockiert". Die festen Workloads (Auftrag 2-5)
 haben kein "ea", damit der Ablauf immer gleich ist.
 "offen": true -> Workload ist gleichzeitig Katalog fuer die Desktop-Symbole.
+"bedienzeit": "unendlich" -> Programm rechnet, bis man es schliesst (fuer Verhungern).
+"nur_symbol": true -> nur per Desktop-Symbol, nicht bei "Programme laden".
 """
 import json
+import math
 from pathlib import Path
 
 NEU = "neu"
@@ -21,6 +24,7 @@ WORKLOADS = Path(__file__).resolve().parent.parent / "workloads"
 
 ZEITSCHEIBE_MS = 100    # Handrechnung/Loesungsblatt zaehlen nur Scheiben
 EA_DAUER = 3            # Default, falls im Workload nichts steht
+UNENDLICH = math.inf    # inf statt None, damit pick_next normal vergleichen kann (min, <, ...)
 
 # gleiche Farbe in Programmfenster und Taskmanager, weisse Schrift drauf gut lesbar.
 # Rot/Gruen absichtlich nicht dabei, die sind fuer Rueckmeldungen reserviert
@@ -34,7 +38,7 @@ class Prozess:
                  ea=None, ea_dauer=EA_DAUER):
         self.name = name
         self.ankunft = ankunft
-        self.bedienzeit = bedienzeit        # Scheiben insgesamt
+        self.bedienzeit = bedienzeit        # Scheiben insgesamt, evtl. UNENDLICH
         self.prioritaet = prioritaet        # groesser = wichtiger
         self.farbe = farbe
         self.ea = ea                        # Knopfaufschrift oder None
@@ -68,13 +72,24 @@ def workloads():
     return {name: daten for _, name, daten in found}
 
 
+def bedienzeit_aus(wert):
+    if wert is None or str(wert).strip().lower() in ("unendlich", "inf", "∞"):
+        return UNENDLICH
+    return int(wert)
+
+
+def zeit_text(wert):
+    # fuer Anzeige und status.json (JSON kennt kein inf)
+    return "∞" if wert == UNENDLICH else wert
+
+
 def prozess_aus(eintrag, nummer, ankunft=None, name=None):
     if ankunft is None:
         ankunft = int(eintrag.get("ankunft", 0))
     return Prozess(
         name=name or eintrag["name"],
         ankunft=ankunft,
-        bedienzeit=int(eintrag["bedienzeit"]),
+        bedienzeit=bedienzeit_aus(eintrag["bedienzeit"]),
         prioritaet=int(eintrag.get("prioritaet", 0)),
         farbe=FARBEN[nummer % len(FARBEN)],
         ea=eintrag.get("ea") or None,
@@ -90,7 +105,8 @@ def lade_workload(angabe):
 
     daten = json.loads(pfad.read_text(encoding="utf-8"))
     name = daten.get("name", pfad.stem)
-    prozesse = [prozess_aus(e, nr) for nr, e in enumerate(daten["prozesse"])]
+    prozesse = [prozess_aus(e, nr) for nr, e in enumerate(daten["prozesse"])
+                if not e.get("nur_symbol")]
 
     katalog = None
     if daten.get("offen"):

@@ -11,7 +11,7 @@ from tkinter import ttk
 
 from ..aufbau import platz_steuerung, schrift
 from ..eigene import FEHLER_IN_STRATEGIE
-from ..modell import FARBEN, workloads
+from ..modell import FARBEN, bedienzeit_aus, workloads, zeit_text
 from ..status import hole_programmstarts, hole_wunsch_meins
 from ..strategien import MEINS, MEINS_ANZEIGE, STRATEGIEN
 from .fenster import baue_tabelle, fenster, oeffne
@@ -114,12 +114,14 @@ class Steuerung:
         self.pointe.configure(text=daten.get("pointe", ""))
         tabelle = self.vorschau
         tabelle.delete(*tabelle.get_children())
-        tabelle.configure(height=len(daten["prozesse"]))
-        for i, prozess in enumerate(daten["prozesse"]):
+        prozesse = [e for e in daten["prozesse"] if not e.get("nur_symbol")]
+        tabelle.configure(height=len(prozesse))
+        for i, prozess in enumerate(prozesse):
             farbe = FARBEN[i % len(FARBEN)]
             tabelle.tag_configure(farbe, foreground=farbe)
             tabelle.insert("", "end", tags=(farbe,), values=(
-                prozess["name"], prozess.get("ankunft", 0), prozess["bedienzeit"],
+                prozess["name"], prozess.get("ankunft", 0),
+                zeit_text(bedienzeit_aus(prozess["bedienzeit"])),
                 prozess.get("prioritaet", 0)))
 
     def lauf_laeuft(self):

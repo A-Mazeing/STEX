@@ -3,6 +3,8 @@
     python3 programm.py <ms>
     python3 programm.py <ms> <Name> <Farbe> <Platz> [<Knopftext> <Merkdatei>]
 
+<ms> = inf -> rechnet endlos, bis das Fenster geschlossen wird.
+
 Stoppt sich nach dem Start selbst (SIGSTOP) und rechnet erst, wenn der Dispatcher
 SIGCONT schickt. Solange es angehalten ist, friert auch das Fenster ein - Klicks
 (auch aufs X) werden erst nachgeholt, wenn es wieder rechnen darf.
@@ -19,6 +21,7 @@ import time
 HINTERGRUND = "#f3f3f3"     # wie die anderen Fenster (gui/gemeinsam.py)
 RAND = "#9aa5b1"
 CHUNK_S = 0.008             # so lange rechnen, dann Fenster updaten
+RUNDE_S = 1.0               # endlos: Balken laeuft pro Sekunde CPU-Zeit einmal durch
 
 
 class Programmfenster:
@@ -125,7 +128,11 @@ def rechne(bedienzeit_ms, fenster):
             for i in range(2_000):
                 x += i * 0.5
         if fenster is not None:
-            anteil = min(1.0, (time.process_time() - start) / (ziel - start))
+            gerechnet = time.process_time() - start
+            if ziel == float("inf"):
+                anteil = (gerechnet % RUNDE_S) / RUNDE_S
+            else:
+                anteil = min(1.0, gerechnet / (ziel - start))
             fenster.zeige_fortschritt(anteil)
             if fenster.geschlossen:
                 return
