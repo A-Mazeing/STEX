@@ -1,0 +1,38 @@
+# IceWM-Einstellungen fuer schedlab: Leiste unten mit Startknopf, offenen Fenstern und Uhr,
+# ein Arbeitsbereich, keine Menuepunkte, mit denen man den Desktop versehentlich beendet.
+# Das Startmenue steht in der Datei "menu", das Aussehen im Thema (Datei "theme").
+TaskBarShowStartMenu=1
+TaskBarShowWindows=1
+TaskBarShowWindowIcons=1
+TaskBarShowWindowTitles=1
+TaskBarShowCollapseButton=0
+TaskbarButtonWidthDivisor=6
+# Menue eines Fensters (Klick auf sein Symbol): nur, was man von Windows kennt
+WinMenuItems="rmsnxc"
+ShowTaskBar=1
+TaskBarAtTop=0
+TaskBarShowWorkspaces=0
+TaskBarShowWindowListMenu=0
+TaskBarShowCPUStatus=0
+TaskBarShowMEMStatus=0
+TaskBarShowNetStatus=0
+TaskBarShowMailboxStatus=0
+TaskBarShowAPMStatus=0
+TaskBarShowClock=1
+TaskBarShowTray=0
+TaskBarClockLeds=0
+TimeFormat="%H:%M"
+WorkspaceNames=" 1 "
+ShowLogoutMenu=0
+ShowLogoutSubMenu=0
+ShowSettingsMenu=0
+ShowFocusModeMenu=0
+ShowThemesMenu=0
+ShowHelp=0
+ShowAbout=0
+ShowRun=0
+ShowWindowList=0
+ShowProgramsMenu=0
+DesktopBackgroundColor="rgb:2A/6F/B8"
+SupportSemitransparency=0
+TaskBarShowShowDesktopButton=0

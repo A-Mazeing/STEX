@@ -1,0 +1,95 @@
+# Aussehen der Station: helle Titelleisten mit den Knoepfen rechts, flache Leiste unten.
+# Lehnt sich an Windows 11 an, damit die Bedienung vertraut ist. Die Bilder der Knoepfe
+# erzeugt entwicklung/baue_aussehen.py; dort stehen dieselben Masse (Titelleiste 30, Leiste 40).
+ThemeDescription="schedlab"
+ThemeAuthor="schedlab"
+
+Look=flat
+RolloverButtonsSupported=1
+
+# Titelleiste: Symbol und Titel links, rechts Verkleinern, Vergroessern, Schliessen
+TitleBarHeight=30
+TitleBarJustify=0
+TitleBarHorzOffset=6
+TitleBarCentered=1
+TitleButtonsLeft="s"
+TitleButtonsRight="xmi"
+TitleButtonsSupported="xmis"
+ShowMenuButtonIcon=1
+BorderSizeX=1
+BorderSizeY=1
+DlgBorderSizeX=1
+DlgBorderSizeY=1
+CornerSizeX=12
+CornerSizeY=12
+
+MenuIconSize=32
+SmallIconSize=16
+LargeIconSize=32
+HugeIconSize=48
+
+TitleFontNameXft="Open Sans:size=10"
+MenuFontNameXft="Open Sans:size=12"
+NormalTaskBarFontNameXft="Open Sans:size=10"
+ActiveTaskBarFontNameXft="Open Sans:size=10:bold"
+ClockFontNameXft="Open Sans:size=10"
+ToolTipFontNameXft="Open Sans:size=10"
+StatusFontNameXft="Open Sans:size=10"
+QuickSwitchFontNameXft="Open Sans:size=11"
+ListBoxFontNameXft="Open Sans:size=10"
+
+ColorActiveBorder="rgb:6E/7B/8A"
+ColorNormalBorder="rgb:B4/BC/C6"
+ColorActiveTitleBar="rgb:F3/F3/F3"
+ColorNormalTitleBar="rgb:F3/F3/F3"
+ColorActiveTitleBarText="rgb:1B/1B/1B"
+ColorNormalTitleBarText="rgb:8A/8A/8A"
+ColorActiveTitleBarShadow=""
+ColorNormalTitleBarShadow=""
+ColorNormalButton="rgb:F3/F3/F3"
+ColorNormalButtonText="rgb:1B/1B/1B"
+ColorActiveButton="rgb:E2/E2/E2"
+ColorActiveButtonText="rgb:1B/1B/1B"
+
+# Leiste unten
+TaskBarClockLeds=0
+TrayDrawBevel=0
+TaskbuttonIconOffset=6
+ColorDefaultTaskBar="rgb:E8/EE/F7"
+ColorNormalTaskBarApp="rgb:E8/EE/F7"
+ColorNormalTaskBarAppText="rgb:1B/1B/1B"
+ColorActiveTaskBarApp="rgb:FF/FF/FF"
+ColorActiveTaskBarAppText="rgb:1B/1B/1B"
+ColorMinimizedTaskBarApp="rgb:E8/EE/F7"
+ColorMinimizedTaskBarAppText="rgb:5C/66/70"
+ColorInvisibleTaskBarApp="rgb:E8/EE/F7"
+ColorInvisibleTaskBarAppText="rgb:5C/66/70"
+ColorToolButton="rgb:E8/EE/F7"
+ColorToolButtonText="rgb:1B/1B/1B"
+ColorClock="rgb:E8/EE/F7"
+ColorClockText="rgb:1B/1B/1B"
+
+# Menues (Startmenue, Menue eines Fensters)
+ColorNormalMenu="rgb:F9/F9/F9"
+ColorNormalMenuItemText="rgb:1B/1B/1B"
+ColorActiveMenuItem="rgb:DC/EA/F9"
+ColorActiveMenuItemText="rgb:1B/1B/1B"
+ColorDisabledMenuItemText="rgb:9A/9A/9A"
+ColorDisabledMenuItemShadow=""
+
+ColorToolTip="rgb:F9/F9/F9"
+ColorToolTipText="rgb:1B/1B/1B"
+ColorQuickSwitch="rgb:F3/F3/F3"
+ColorQuickSwitchText="rgb:1B/1B/1B"
+ColorQuickSwitchActive="rgb:DC/EA/F9"
+ColorMoveSizeStatus="rgb:F3/F3/F3"
+ColorMoveSizeStatusText="rgb:1B/1B/1B"
+ColorDialog="rgb:F3/F3/F3"
+ColorLabel="rgb:F3/F3/F3"
+ColorLabelText="rgb:1B/1B/1B"
+ColorListBox="rgb:FF/FF/FF"
+ColorListBoxText="rgb:1B/1B/1B"
+ColorListBoxSelection="rgb:DC/EA/F9"
+ColorListBoxSelectionText="rgb:1B/1B/1B"
+
+DesktopBackgroundColor="rgb:2A/6F/B8"

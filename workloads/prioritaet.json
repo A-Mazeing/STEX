@@ -1,0 +1,10 @@
+{
+  "name": "Anruf",
+  "nr": 3,
+  "pointe": "Ein wichtiger Prozess kommt an, während unwichtigere rechnen.",
+  "prozesse": [
+    {"name": "Sicherung", "ankunft": 0, "bedienzeit": 4, "prioritaet": 1},
+    {"name": "Download", "ankunft": 0, "bedienzeit": 2, "prioritaet": 2},
+    {"name": "Anruf", "ankunft": 1, "bedienzeit": 2, "prioritaet": 3}
+  ]
+}

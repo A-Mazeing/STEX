@@ -1,0 +1,10 @@
+{
+  "name": "Update",
+  "nr": 4,
+  "pointe": "Ein Update mit niedriger Priorität kommt an, während zwei wichtige Programme rechnen.",
+  "prozesse": [
+    {"name": "Update", "ankunft": 1, "bedienzeit": 2, "prioritaet": 1},
+    {"name": "Spiel", "ankunft": 0, "bedienzeit": 5, "prioritaet": 3},
+    {"name": "Video", "ankunft": 1, "bedienzeit": 5, "prioritaet": 3}
+  ]
+}

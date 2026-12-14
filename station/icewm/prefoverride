@@ -1,0 +1,5 @@
+# Gilt vor dem Thema von IceWM: einfarbiger Hintergrund, bis der Schreibtisch
+# (schedlab/gui/schreibtisch.py) ihn ueberdeckt. Eine Datei, die es nicht gibt, schaltet ein
+# Hintergrundbild ab.
+DesktopBackgroundImage="/nichts"
+DesktopBackgroundColor="rgb:2A/6F/B8"

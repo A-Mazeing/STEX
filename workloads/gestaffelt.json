@@ -1,0 +1,10 @@
+{
+  "name": "Gestaffelt",
+  "nr": 1,
+  "pointe": "Kürzere und wichtigere Prozesse kommen später an.",
+  "prozesse": [
+    {"name": "Lang", "ankunft": 0, "bedienzeit": 3, "prioritaet": 1},
+    {"name": "Mittel", "ankunft": 1, "bedienzeit": 2, "prioritaet": 2},
+    {"name": "Kurz", "ankunft": 2, "bedienzeit": 1, "prioritaet": 3}
+  ]
+}

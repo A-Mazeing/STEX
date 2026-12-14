@@ -1,0 +1,12 @@
+# Startmenue (Knopf unten links in der Leiste): dieselben Programme wie auf dem Desktop.
+# Jedes Programm laeuft nur einmal; ein zweiter Aufruf holt das offene Fenster nach vorn.
+prog "Aufgaben" /lab/schedlab/gui/symbole/aufgaben-32.png python3 -m schedlab.gui.aufgaben
+prog "Steuerung" /lab/schedlab/gui/symbole/steuerung-32.png python3 -m schedlab.gui.steuerung
+prog "Taskmanager" /lab/schedlab/gui/symbole/taskmanager-32.png python3 -m schedlab.gui.taskmanager
+prog "Werkstatt" /lab/schedlab/gui/symbole/werkstatt-32.png python3 -m schedlab.gui.werkstatt
+separator
+# Programme des offenen Workloads "Schreibtisch": Jeder Aufruf startet einen Prozess
+# (wie der Doppelklick auf das Symbol auf dem Desktop).
+prog "Musik" /lab/schedlab/gui/symbole/musik-32.png python3 -m schedlab.gui.programmstart Musik
+prog "Browser" /lab/schedlab/gui/symbole/browser-32.png python3 -m schedlab.gui.programmstart Browser
+prog "Editor" /lab/schedlab/gui/symbole/editor-32.png python3 -m schedlab.gui.programmstart Editor

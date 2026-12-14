@@ -1,0 +1,12 @@
+.idea/
+__pycache__/
+*.pyc
+ergebnisse/
+kurs_zugaenge.*
+tests/
+entwicklung/
+material/*
+!material/.md/
+material/.md/*
+!material/.md/Arbeitsblatt 1.md
+!material/.md/Arbeitsblatt 2.md

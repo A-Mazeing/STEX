@@ -1,0 +1,12 @@
+**/__pycache__
+*.md
+ergebnisse
+entwicklung
+tests
+bilder
+material/*
+!material/.md
+material/.md/*
+!material/.md/Arbeitsblatt 1.md
+!material/.md/Arbeitsblatt 2.md
+kurs_zugaenge.*

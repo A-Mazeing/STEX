@@ -1,0 +1,6 @@
+# Besonderheiten einzelner Fenster.
+# Programme eines Workloads (Fensterklasse Schedlab-programm): nicht vergroessern.
+# Schliessen (X) geht: Das Programm beendet sich, sobald es wieder rechnen darf.
+Schedlab-programm.dMaximize: 0
+Schedlab-programm.fMaximize: 0
+Schedlab-programm.fResize: 0
